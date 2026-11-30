@@ -1,0 +1,4 @@
+{
+  "variant": "basic",
+  "features": { "reportes": false, "descuentos": false, "exportacion": false }
+}

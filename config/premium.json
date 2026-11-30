@@ -1,0 +1,4 @@
+{
+  "variant": "premium",
+  "features": { "reportes": true, "descuentos": true, "exportacion": true }
+}
