@@ -1,4 +1,4 @@
-name: CI
+name: CI-CD
 
 on:
   push:
@@ -22,3 +22,13 @@ jobs:
         with:
           name: ventas-app
           path: ventas-app.zip
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Desplegar variante básica
+        run: curl -fsS -X POST "${{ secrets.RENDER_HOOK_BASIC }}"
+      - name: Desplegar variante premium
+        run: curl -fsS -X POST "${{ secrets.RENDER_HOOK_PREMIUM }}"
