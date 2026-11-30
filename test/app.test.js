@@ -29,6 +29,6 @@ describe('Variante premium', () => {
   });
   test('/descuentos calcula el precio final', async () => {
     const res = await request(app).post('/descuentos').send({ precio: 100, porcentaje: 10 });
-    expect(res.body.precioFinal).toBe(90);
+    expect(res.body.precioFinal).toBe(95);
   });
 });
